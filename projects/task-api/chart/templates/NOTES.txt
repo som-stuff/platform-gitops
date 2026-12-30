@@ -1,0 +1,13 @@
+task-api has been deployed (image tag: {{ .Values.image.tag }}).
+
+{{- if .Values.ingress.enabled }}
+
+Application URL:
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
+{{- end }}
+{{- else }}
+
+Access the application locally with:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "task-api.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+{{- end }}

@@ -1,0 +1,26 @@
+# Development overrides for task-api.
+replicaCount: 1
+
+image:
+  tag: "e73fe9e"
+  pullPolicy: IfNotPresent
+
+app:
+  env: dev
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 192Mi
+  limits:
+    cpu: 250m
+    memory: 512Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: dev.task-api.example.com
+      paths:
+        - path: /
+          pathType: Prefix

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: task-api
+description: Task API Spring Boot service deployed via the platform GitOps repo
+type: application
+version: 0.1.0
+appVersion: "0.0.1"
